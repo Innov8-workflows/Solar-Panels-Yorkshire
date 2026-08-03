@@ -117,8 +117,8 @@ section{padding:84px 0}
 .tx.flip .tx-media{order:2}
 .tx.flip .tx-copy{order:1}
 .tx-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;background:var(--bg-soft)}
-/* Each .tx-media is video-ready: drop a base64 <video controls muted playsinline>
-   in place of the img and remove the .tx-badge. */
+/* .portrait for footage shot upright, so it is not cropped to a letterbox. */
+.tx-media.portrait{aspect-ratio:4/5}
 .tx-media img,.tx-media video{width:100%;height:100%;object-fit:cover}
 .tx-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.94);border:1px solid rgba(217,138,5,.6);color:var(--amber-text);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:8px;display:flex;align-items:center;gap:7px}
 .tx-badge svg{width:14px;height:14px}
@@ -316,14 +316,15 @@ footer{background:var(--navy-ink);border-top:1px solid rgba(255,255,255,.1);padd
 
 <!-- HERO -->
 <section class="hero" id="top" style="padding-top:70px">
-  <!-- HERO MEDIA: photo slider. To swap in the hero video later, replace the three
-       .hero-slide divs below with:
-       <video class="hero-video" autoplay muted loop playsinline src="data:video/mp4;base64,...."></video>
-       Everything else (scrim, logo, copy) stays identical. -->
+  <!-- HERO MEDIA: aerial footage of a completed install (hero.mp4, sits alongside
+       this file). The poster frame carries the still if the video cannot play.
+       With no .hero-slide elements present the slider script self-disables. -->
   <div class="hero-media" id="heroMedia">
-    <div class="hero-slide active"><img data-asset="hero1" alt="Completed solar panel installation on a Yorkshire home"></div>
-    <div class="hero-slide"><img data-asset="hero2" alt="All black solar panels installed on a tiled roof"></div>
-    <div class="hero-slide"><img data-asset="hero3" alt="Solar panel array with bird proofing on a pitched roof"></div>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="poster-hero.jpg"
+           aria-label="Aerial view of a completed solar panel installation on a family home">
+      <source src="hero.mp4" type="video/mp4">
+      <img data-asset="hero1" alt="Completed solar panel installation on a Yorkshire home">
+    </video>
   </div>
   <div class="hero-scrim"></div>
   <div class="hero-rays"></div>
@@ -339,7 +340,6 @@ footer{background:var(--navy-ink);border-top:1px solid rgba(255,255,255,.1);padd
       <a class="btn btn-ghost" href="#contact">Get a Quote Online</a>
     </div>
   </div>
-  <div class="hero-dots" id="heroDots"></div>
 </section>
 
 <!-- TRUST -->
@@ -412,28 +412,43 @@ footer{background:var(--navy-ink);border-top:1px solid rgba(255,255,255,.1);padd
       <p class="sec-sub">See real Yorkshire roofs go from bare tiles to clean, energy generating solar arrays.</p>
     </div>
     <div class="tx-list">
-      <!-- Entry 1: LEFT media. Video-ready slot. -->
       <div class="tx rv">
         <div class="tx-media">
-          <img data-asset="hero3" alt="Placeholder for transformation video one">
-          <div class="tx-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>[PLACEHOLDER VIDEO]</div>
+          <video autoplay muted loop playsinline preload="metadata" poster="poster-t1.jpg" aria-label="Before and after video: a mossy concrete tiled roof transformed with two rows of all black solar panels">
+            <source src="transformation-1.mp4" type="video/mp4">
+          </video>
+          <div class="tx-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Before and After</div>
         </div>
         <div class="tx-copy">
           <span class="tx-num">Transformation 01</span>
-          <h3>[PLACEHOLDER PROJECT TITLE]</h3>
-          <p>[PLACEHOLDER: short project description. This slot is built for your first before and after video, which will drop straight in place of the image.]</p>
+          <h3>Tired Tiled Roof to a Full Solar Array</h3>
+          <p>This one started out as bare concrete tiles, with moss creeping along the ridge and an old TV aerial still in place. We set the mounting rails out square to the ridge line, then fitted the all black panels in two even rows across the main slope. Scaffold stayed up for the whole install so the tiles and gutters were protected from start to finish.</p>
         </div>
       </div>
-      <!-- Entry 2: RIGHT media (flipped). Video-ready slot. -->
       <div class="tx flip rv">
         <div class="tx-media">
-          <img data-asset="hero2" alt="Placeholder for transformation video two">
-          <div class="tx-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>[PLACEHOLDER VIDEO]</div>
+          <video autoplay muted loop playsinline preload="metadata" poster="poster-t2.jpg" aria-label="Before and after video: mounting rails on a red pantile roof followed by the finished solar panels either side of the chimney">
+            <source src="transformation-2.mp4" type="video/mp4">
+          </video>
+          <div class="tx-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Before and After</div>
         </div>
         <div class="tx-copy">
           <span class="tx-num">Transformation 02</span>
-          <h3>[PLACEHOLDER PROJECT TITLE]</h3>
-          <p>[PLACEHOLDER: short project description. Additional entries continue the left and right zig-zag automatically as more videos are supplied.]</p>
+          <h3>Rails to Finished Panels on a Pantile Roof</h3>
+          <p>A traditional red pantile roof, starting with the mounting rails laid out and levelled across the slope. Panels then went on either side of the chimney stack to make the most of the available roof space, leaving clear access runs around the stack. The finished arrays sit low and flush to the pantiles rather than standing proud of the roof.</p>
+        </div>
+      </div>
+      <div class="tx rv">
+        <div class="tx-media portrait">
+          <video autoplay muted loop playsinline preload="metadata" poster="poster-t3.jpg" aria-label="Before and after video: four runs of mounting rail on a pantile roof followed by the completed all black solar array">
+            <source src="transformation-3.mp4" type="video/mp4">
+          </video>
+          <div class="tx-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Before and After</div>
+        </div>
+        <div class="tx-copy">
+          <span class="tx-num">Transformation 03</span>
+          <h3>Four Rail Runs to a Finished All Black Array</h3>
+          <p>Rails fixed in four clean runs across the slope, then the all black panels dropped straight in as two full rows. The array is set back from the verge and the eaves so the finish looks deliberate rather than squeezed in, with the cabling run behind the panels and kept out of sight.</p>
         </div>
       </div>
     </div>
